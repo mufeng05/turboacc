@@ -143,7 +143,8 @@ for kernel_version in $kernel_versions; do
         cp -f "$TMPDIR/turboacc/lede/hack-$kernel_version/953-net-patch-linux-kernel-to-support-shortcut-fe.patch" "./target/linux/generic/hack-$kernel_version"
         cp -f "$TMPDIR/turboacc/lede/hack-$kernel_version/982-add-bcm-fullconenat-support.patch" "./target/linux/generic/hack-$kernel_version"
 
-        for patch in 983-add-bcm-fullconenat-to-nft.patch \
+        for patch in 954-net-conntrack-events-per-netns-ctnetlink-notifier.patch \
+                     983-add-bcm-fullconenat-to-nft.patch \
                      984-netfilter-reserve-unconfirmed-nat-tuples.patch \
                      985-netfilter-bcm-fullcone-reserve-expectation-early.patch; do
             if [ -f "$TMPDIR/turboacc/lede/hack-$kernel_version/$patch" ]; then

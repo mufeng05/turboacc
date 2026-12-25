@@ -69,18 +69,21 @@ jobs:
 
           sync_file "$LEDE/target/linux/generic/hack-6.6/952-add-net-conntrack-events-support-multiple-registrant.patch"  "hack-6.6/952-add-net-conntrack-events-support-multiple-registrant.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.6/953-net-patch-linux-kernel-to-support-shortcut-fe.patch"         "hack-6.6/953-net-patch-linux-kernel-to-support-shortcut-fe.patch"
+          sync_file "$LEDE/target/linux/generic/hack-6.6/954-net-conntrack-events-per-netns-ctnetlink-notifier.patch"     "hack-6.6/954-net-conntrack-events-per-netns-ctnetlink-notifier.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.6/982-add-bcm-fullconenat-support.patch"                           "hack-6.6/982-add-bcm-fullconenat-support.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.6/983-add-bcm-fullconenat-to-nft.patch"                            "hack-6.6/983-add-bcm-fullconenat-to-nft.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.6/985-netfilter-bcm-fullcone-reserve-expectation-early.patch"      "hack-6.6/985-netfilter-bcm-fullcone-reserve-expectation-early.patch"
 
           sync_file "$LEDE/target/linux/generic/hack-6.12/952-add-net-conntrack-events-support-multiple-registrant.patch" "hack-6.12/952-add-net-conntrack-events-support-multiple-registrant.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.12/953-net-patch-linux-kernel-to-support-shortcut-fe.patch"        "hack-6.12/953-net-patch-linux-kernel-to-support-shortcut-fe.patch"
+          sync_file "$LEDE/target/linux/generic/hack-6.12/954-net-conntrack-events-per-netns-ctnetlink-notifier.patch"    "hack-6.12/954-net-conntrack-events-per-netns-ctnetlink-notifier.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.12/982-add-bcm-fullconenat-support.patch"                          "hack-6.12/982-add-bcm-fullconenat-support.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.12/983-add-bcm-fullconenat-to-nft.patch"                           "hack-6.12/983-add-bcm-fullconenat-to-nft.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.12/985-netfilter-bcm-fullcone-reserve-expectation-early.patch"     "hack-6.12/985-netfilter-bcm-fullcone-reserve-expectation-early.patch"
 
           sync_file "$LEDE/target/linux/generic/hack-6.18/952-add-net-conntrack-events-support-multiple-registrant.patch" "hack-6.18/952-add-net-conntrack-events-support-multiple-registrant.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.18/953-net-patch-linux-kernel-to-support-shortcut-fe.patch"        "hack-6.18/953-net-patch-linux-kernel-to-support-shortcut-fe.patch"
+          sync_file "$LEDE/target/linux/generic/hack-6.18/954-net-conntrack-events-per-netns-ctnetlink-notifier.patch"    "hack-6.18/954-net-conntrack-events-per-netns-ctnetlink-notifier.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.18/982-add-bcm-fullconenat-support.patch"                          "hack-6.18/982-add-bcm-fullconenat-support.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.18/983-add-bcm-fullconenat-to-nft.patch"                           "hack-6.18/983-add-bcm-fullconenat-to-nft.patch"
           sync_file "$LEDE/target/linux/generic/hack-6.18/984-netfilter-reserve-unconfirmed-nat-tuples.patch"             "hack-6.18/984-netfilter-reserve-unconfirmed-nat-tuples.patch"
@@ -153,7 +156,8 @@ jobs:
             while IFS= read -r f; do
               name=$(basename "$f")
               case "$f" in
-                lede/patches/firewall4/patches/001-*)   d="custom/patches/firewall4/patches-*/$name" ;;
+                lede/patches/firewall4/patches/001-*|lede/patches/firewall4/patches/003-*)
+                                                        d="custom/patches/firewall4/patches-*/$name" ;;
                 lede/patches/nftables/patches/100-*|lede/patches/nftables/patches/103-*)
                                                         d="custom/patches/nftables/patches-*/$name" ;;
                 lede/patches/libnftnl/patches/001-*)    d="custom/patches/libnftnl/patches-*/$name" ;;
