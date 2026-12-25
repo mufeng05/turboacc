@@ -1,4 +1,9 @@
 function has_supported_hw_offloading_target(target) {
+	if (target == 'zte/zx279133')
+		return access('/sys/module/npu') == true &&
+			access('/sys/module/fnoffload') == true &&
+			length(glob('/sys/bus/platform/drivers/zx279133-eth/*/driver')) > 0;
+
 	if (target == 'ipq40xx/generic')
 		return access('/sys/module/qca_ssdk') == true &&
 			access('/sys/module/essedma') == true;

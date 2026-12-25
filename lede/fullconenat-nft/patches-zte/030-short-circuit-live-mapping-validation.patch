@@ -5,6 +5,8 @@ Rotate the tuple to retain eventual stale cleanup, and compare the
 external address before scanning. Preserve the existing port-range,
 flag and unconfirmed-mapping fixes.
 
+Signed-off-by: coolsnowwolf <coolsnowwolf@gmail.com>
+
 --- a/src/nf_nat_fullcone.c
 +++ b/src/nf_nat_fullcone.c
 @@ -696,8 +696,12 @@
